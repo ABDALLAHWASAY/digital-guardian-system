@@ -1,0 +1,76 @@
+{
+  "summary": "Comprehensive backend (pytest, 24 tests) + frontend (Playwright) testing of Digital Guardian Tourist Safety Command Center. 24/24 backend tests pass. All 9 frontend pages render with correct data; login, navigation, SOS dispatch resolution, tourist search, settings tabs, and logout all functional. Found 1 medium-priority React duplicate-key issue caused by backend log_id collision logic, plus minor logout-testid omission on the custom Dashboard layout.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {
+        "endpoint": "PATCH /api/admin/sos/{id}/resolve and /api/admin/anomalies/{id}/resolve",
+        "issue": "log_id is generated as f'LOG-2025-{int(now_utc().timestamp()) % 100000:05d}'. When two alerts are resolved within the same second (or modulo collision across days), duplicate log_id values are inserted into db.history. This surfaces as React duplicate-key warnings on /history and the dashboard History panel. Recommend using uuid suffix or atomic counter (similar to seq pattern used for SOS/anomalies)."
+      },
+      {
+        "endpoint": "POST /api/auth/login (cookie scope)",
+        "issue": "Cookie set with secure=False. App runs over HTTPS (preview URL); SameSite=Lax + Secure=True is recommended for cross-site cookies. Currently works because requests/browser tolerate it on same-site fetches with allow_origin_regex='.*' + credentials. Not blocking."
+      }
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {
+        "component": "Dashboard",
+        "issue": "Dashboard route uses its own custom layout (no Layout.jsx wrapper) and therefore lacks the data-testid='btn-logout' element that exists on every other authenticated page. The Dashboard sidebar does have a 'Logout' item, but it should also expose data-testid='btn-logout' for consistency.",
+        "selector": "[data-testid=\"btn-logout\"] (missing on /dashboard)",
+        "priority": "LOW"
+      },
+      {
+        "component": "History / Dashboard History Log",
+        "issue": "React console error: 'Encountered two children with the same key, LOG-2025-91686'. Caused by backend log_id collisions (see backend minor issue). Fix in backend will resolve frontend warning.",
+        "selector": "history rows",
+        "priority": "MEDIUM"
+      }
+    ],
+    "integration_issues": [
+      {
+        "flow": "WebSocket /api/ws (frontend)",
+        "issue": "Browser console shows repeated 'WebSocket is closed before the connection is established' warnings on every page load. Backend WS works fine when tested from Python (handshake + 'hello' message succeed). Likely the React component unmounts/remounts on route changes before the WS is fully open, or auth cookie/header isn't sent during the WS upgrade. Functional impact appears minimal (real-time updates may be missed). Worth verifying openWebSocket() lifecycle in /app/frontend/src/api.js.",
+        "affected_selectors": ["WebSocket layer (no UI selector)"]
+      }
+    ],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "Fix log_id collision: change generation in resolve_sos / resolve_anomaly to use uuid4().hex[:8] or an atomic counter so history entries always have unique log_id values (resolves React duplicate-key warning).",
+    "Add data-testid='btn-logout' to the Dashboard's own sidebar/topbar logout control so logout testing is uniform across every authenticated page.",
+    "Investigate frontend WebSocket lifecycle in api.js openWebSocket(): ensure the socket is not being closed by an unmount before the open event, and that auth (Bearer or cookie) is correctly available during upgrade. Backend WS endpoint itself is healthy.",
+    "Consider setting cookie Secure=True (and SameSite=None where cross-site is needed) for production parity since app is served over HTTPS."
+  ],
+  "critical_code_review_comments": [
+    "Backend uses raw datetime.timestamp() % 100000 for log_id - susceptible to collisions; production-grade systems should use uuid or DB-side sequence.",
+    "WSManager has no auth on /api/ws - any client can connect and receive broadcast events including SOS data. Add token validation in websocket_endpoint before accepting.",
+    "seed_data() only seeds when tourists collection is empty - good. seed_admin() correctly updates password hash if .env password changed - matches playbook requirement.",
+    "All endpoints correctly exclude '_id' via projection. JWT verified with HS256 and proper expiry handling.",
+    "@app.on_event('startup')/'shutdown') is deprecated in modern FastAPI; consider lifespan context manager.",
+    "/api/admin/reports returns hardcoded mock reports/timeline/stats instead of computing from DB - acceptable for MVP but flagged as technical debt.",
+    "Frontend Dashboard.jsx duplicates layout/sidebar instead of reusing Layout.jsx - increases maintenance cost and is the cause of the missing btn-logout testid."
+  ],
+  "updated_files": [
+    "/app/backend/tests/__init__.py",
+    "/app/backend/tests/backend_test.py"
+  ],
+  "success_rate": {
+    "backend": "100% (24/24)",
+    "frontend": "~95% (all major flows pass; minor React key warnings + WS lifecycle warning)"
+  },
+  "test_credentials": "admin@digitalguardian.com / admin123 (from /app/memory/test_credentials.md - seeded and working)",
+  "seed_data_creation": "No new seed data created. Tests created one TEST_Tourist_X via /api/register and resolved one SOS + one anomaly during run (state-mutating tests intentional for E2E coverage).",
+  "retest_needed": true,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend test suite at /app/backend/tests/backend_test.py covers all 24 endpoints (auth, public mirror, admin, resolve flows, websocket). Run with: pytest /app/backend/tests/backend_test.py -v. Note the resolve tests are state-mutating - they consume one SOS and one anomaly from the seeded set per run (5 SOS + 7 anomalies seeded, becomes 4 + 6 after first run; tests still pass on repeat runs because they always pick the first active item). After fixing log_id collisions, re-test by resolving multiple SOS in quick succession and verifying the History page has no duplicate-key warnings. Frontend WS warnings persist throughout navigation - check api.js openWebSocket lifecycle.",
+  "rca_of_issues": {
+    "duplicate_react_keys": "Backend's resolve_sos/resolve_anomaly compute log_id as int(now.timestamp()) % 100000 (5 digits). Two resolutions in the same wall-clock second produce identical log_ids. The history list keyed on log_id then triggers React's 'two children with same key' error. Fix: append uuid4().hex[:6] to log_id or maintain a monotonically increasing seq in db.history.",
+    "frontend_websocket_warning": "Console repeatedly logs 'WebSocket is closed before the connection is established'. Backend handshake itself is healthy (verified via Python websockets client). The warning fires on every route change, suggesting a React effect cleanup is closing the socket before the open event resolves. Recommend adding a guard in api.js openWebSocket() and properly awaiting open before attaching listeners."
+  }
+}

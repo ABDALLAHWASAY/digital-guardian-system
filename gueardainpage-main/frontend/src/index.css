@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import "leaflet/dist/leaflet.css";
+
+:root {
+  --dg-navy-900: #0B1A2F;
+  --dg-navy-800: #0F2440;
+  --dg-navy-700: #142E52;
+  --dg-blue: #2563EB;
+  --dg-blue-light: #3B82F6;
+  --dg-red: #DC2626;
+  --dg-orange: #F97316;
+  --dg-green: #10B981;
+  --dg-yellow: #F59E0B;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background: #F8FAFC;
+  color: #0F172A;
+}
+
+/* sidebar scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 8px; }
+
+/* leaflet override */
+.leaflet-container { font-family: inherit; }
+.dg-dark-map .leaflet-tile {
+  filter: brightness(0.65) contrast(1.05) saturate(0.8) hue-rotate(180deg) invert(0.9);
+}
+
+/* utility */
+.dg-card { background: #fff; border: 1px solid #E5E7EB; border-radius: 12px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04); }
+.dg-stat-card { background: #fff; border-radius: 14px; padding: 20px; border: 1px solid #EEF2F7; }
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  70% { transform: scale(1.4); opacity: 0; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+.dg-pulse::after {
+  content: ''; position: absolute; inset: -6px; border-radius: 999px;
+  border: 2px solid currentColor; animation: pulse-ring 1.6s infinite;
+}

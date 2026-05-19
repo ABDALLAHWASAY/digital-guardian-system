@@ -1,0 +1,198 @@
+{
+  "project_name": "Digital Guardian",
+  "domain": "Safety and Tourism",
+  "app_type": "Expo React Native",
+  "theme_and_archetype": {
+    "theme": "LIGHT",
+    "archetype": "4 (Swiss & High-Contrast) with Trust/Government Polish",
+    "description": "Premium feel like a government/citizen app with modern fintech polish. Combines authoritative structure (Swiss) with accessible trust."
+  },
+  "brand_identity": {
+    "tone": "Authoritative, Trustworthy, Responsive, Premium",
+    "core_concept": "Digital safety net for tourists and citizens, presenting emergency tools without inducing anxiety."
+  },
+  "colors": {
+    "primary": {
+      "base": "#0B1B3D",
+      "light": "#1A2C5B",
+      "dark": "#050D21"
+    },
+    "surface": {
+      "default": "#FFFFFF",
+      "subtle": "#F8F9FA",
+      "card": "#FFFFFF"
+    },
+    "accents": {
+      "emergency_red": "#DE3B40",
+      "emergency_red_light": "#FCE8E8",
+      "safety_green": "#16A34A",
+      "safety_green_light": "#DCFCE7",
+      "alert_amber": "#D97706",
+      "alert_amber_light": "#FEF3C7",
+      "trust_blue": "#2563EB",
+      "trust_blue_light": "#DBEAFE"
+    },
+    "text": {
+      "primary": "#0F172A",
+      "secondary": "#64748B",
+      "tertiary": "#94A3B8",
+      "inverse": "#FFFFFF"
+    },
+    "borders": {
+      "default": "#E2E8F0",
+      "focus": "#2563EB"
+    },
+    "gradients": {
+      "hero_overlay": ["rgba(0,0,0,0)", "rgba(0,0,0,0.7)"],
+      "id_card_bg": ["#0B1B3D", "#1A2C5B"]
+    }
+  },
+  "typography": {
+    "fontFamily": "System",
+    "description": "Clean sans-serif (system defaults like SF Pro or Roboto). Use 'Poppins' if loading custom fonts.",
+    "scale": {
+      "h1": { "fontSize": 28, "fontWeight": "800", "letterSpacing": 0.5, "lineHeight": 34 },
+      "h2": { "fontSize": 24, "fontWeight": "700", "letterSpacing": 0.5, "lineHeight": 30 },
+      "h3": { "fontSize": 20, "fontWeight": "600", "lineHeight": 26 },
+      "body_large": { "fontSize": 18, "fontWeight": "500", "lineHeight": 24 },
+      "body": { "fontSize": 16, "fontWeight": "400", "lineHeight": 24 },
+      "body_medium": { "fontSize": 16, "fontWeight": "500", "lineHeight": 24 },
+      "caption": { "fontSize": 14, "fontWeight": "400", "lineHeight": 20 },
+      "overline": { "fontSize": 12, "fontWeight": "700", "letterSpacing": 1.2, "textTransform": "uppercase" }
+    }
+  },
+  "spacing_and_layout": {
+    "padding": {
+      "xs": 4,
+      "sm": 8,
+      "md": 16,
+      "lg": 20,
+      "xl": 24,
+      "xxl": 32,
+      "screen": 20
+    },
+    "border_radius": {
+      "sm": 8,
+      "md": 12,
+      "lg": 16,
+      "xl": 20,
+      "pill": 9999
+    },
+    "shadows": {
+      "soft": {
+        "shadowColor": "#0F172A",
+        "shadowOffset": { "width": 0, "height": 4 },
+        "shadowOpacity": 0.05,
+        "shadowRadius": 12,
+        "elevation": 3
+      },
+      "medium": {
+        "shadowColor": "#0F172A",
+        "shadowOffset": { "width": 0, "height": 8 },
+        "shadowOpacity": 0.08,
+        "shadowRadius": 16,
+        "elevation": 5
+      },
+      "glow_red": {
+        "shadowColor": "#DE3B40",
+        "shadowOffset": { "width": 0, "height": 0 },
+        "shadowOpacity": 0.5,
+        "shadowRadius": 20,
+        "elevation": 10
+      }
+    },
+    "layout_patterns": {
+      "zomato_header": "Fixed top location header with user greeting, search/action area just below it.",
+      "horizontal_chips": "Horizontal ScrollView with hidden scrollbar for categories (Tourist Spots, Safety Tips, Emergency).",
+      "bento_hero": "Large main card for SOS + smaller cards for Zone Status.",
+      "bottom_tab": "Sticky bottom tab bar with 4-5 clearly defined icons, active state highlighted with primary trust blue."
+    }
+  },
+  "components": {
+    "Buttons": {
+      "primary": "Background: trust_blue, Text: inverse, Radius: pill, Padding: 16px vertical, Font: body_medium",
+      "sos_emergency": "Background: emergency_red, Text: inverse, Radius: xl, Padding: 24px vertical, Shadow: glow_red, Icon: alert-circle",
+      "secondary_outline": "Border: 1px solid default, Text: primary, Background: transparent"
+    },
+    "Cards": {
+      "hero_card": "Large rounded (20px) image card with gradient overlay from bottom. White text positioned at bottom-left.",
+      "status_card": "White background, soft shadow, 16px radius, colored border left accent based on status (safe/warning/danger).",
+      "digital_id": "Premium passport/boarding pass look. Navy gradient background, rounded 16px, subtle inner white border (opacity 0.1), white text. Contains 'CITY-1001'."
+    },
+    "Badges": {
+      "safe": "Background: safety_green_light, Text: safety_green, Radius: pill",
+      "warning": "Background: alert_amber_light, Text: alert_amber, Radius: pill",
+      "danger": "Background: emergency_red_light, Text: emergency_red, Radius: pill"
+    },
+    "Inputs": {
+      "text_field": "Background: subtle, Border: 1px solid default (focus: trust_blue), Radius: md, Padding: 16px, Text: primary"
+    }
+  },
+  "screens": {
+    "Onboarding_Register": {
+      "layout": "Vertical column, centered content.",
+      "elements": ["App Logo", "Title (Welcome to Digital Guardian)", "Subtitle (Your safety net)", "Name Input", "Phone Input", "Primary Button (Register)"]
+    },
+    "Home": {
+      "layout": "ScrollView, safe area top.",
+      "elements": [
+        "Location Header (Pin icon, 'Current Zone', User Greeting)",
+        "Hero Section (SOS Button Card with pulse glow effect)",
+        "Status Card (Current Zone SAFE/YELLOW/RED, AI Activity Status)",
+        "Horizontal ScrollView Chips (Tourist Spots, Safety Tips, Emergency, Patrol Units)",
+        "Horizontal Scrolling Hero Cards (e.g., 'Safe Routes', 'Nearby Attractions')"
+      ]
+    },
+    "Map_Live_Tracking": {
+      "layout": "Full screen map.",
+      "elements": ["Map View", "Zone Overlay Polygons", "Floating Action Button (Current Location)", "Bottom Sheet/Pill (Current safety status)"]
+    },
+    "Alerts_Events": {
+      "layout": "FlatList.",
+      "elements": ["Header", "Chronological List of Event Cards (Badges for Severity: HIGH/MEDIUM/LOW, Title, Timestamp)"]
+    },
+    "Patrol_Units": {
+      "layout": "FlatList.",
+      "elements": ["Header", "List of nearby police/response units", "Unit Card (Icon, Distance, Status: AVAILABLE/BUSY)"]
+    },
+    "Profile": {
+      "layout": "ScrollView.",
+      "elements": ["Digital ID Card (CITY-1001, Name, Phone)", "Action List (Settings, Privacy, Help)", "Logout Button (Outline/Red)"]
+    }
+  },
+  "icons": {
+    "library": "@expo/vector-icons (Ionicons)",
+    "mapping": {
+      "home": "home-outline",
+      "map": "map-outline",
+      "alerts": "notifications-outline",
+      "patrol": "shield-checkmark-outline",
+      "profile": "person-outline",
+      "location": "location-outline",
+      "sos": "alert-circle",
+      "safe": "checkmark-circle",
+      "warning": "warning",
+      "tourist": "camera-outline"
+    }
+  },
+  "images": {
+    "hero_illustrations": {
+      "tourist_photo": "https://images.pexels.com/photos/14696575/pexels-photo-14696575.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "safe_city": "https://images.pexels.com/photos/25865508/pexels-photo-25865508.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+    },
+    "patrol_units": {
+      "police_car": "https://images.pexels.com/photos/12727665/pexels-photo-12727665.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+    },
+    "empty_states": {
+      "peaceful_street": "https://images.pexels.com/photos/36497296/pexels-photo-36497296.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+    }
+  },
+  "testing_attributes": {
+    "convention": "Use `testID` property in React Native (analogous to data-testid). Format: kebab-case, role-based.",
+    "examples": ["testID=\"login-form-submit-button\"", "testID=\"sos-emergency-button\"", "testID=\"home-tab-button\"", "testID=\"category-chip-tourist\""]
+  },
+  "technical_notes": {
+    "file_extension": "Guidelines are for pure JavaScript React Native files (.js). No TypeScript typings required.",
+    "styling": "Use StyleSheet.create for all styles. Utilize LinearGradient from expo-linear-gradient for hero card overlays and Digital ID backgrounds."
+  }
+}
